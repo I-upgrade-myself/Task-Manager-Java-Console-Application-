@@ -1,0 +1,204 @@
+✅ 1. 📦 Підготовка проєкту
+🎯 Мета: Створити базовий каркас програми
+
+🔹 Дії:
+Створити Maven/Gradle-проєкт (IDE: IntelliJ IDEA)
+
+Налаштувати структуру папок
+
+Додати залежності: jackson, opencsv, slf4j, junit, mockito
+
+📚 Теми Java:
+Maven / Gradle
+
+Структура Java-проєкту
+
+Пакети, класи
+
+📂 Структура папок:
+arduino
+Копировать
+Редактировать
+src/
+├── main/
+│   ├── java/
+│   │   └── taskmanager/
+│   │       ├── model/               // Task, Status
+│   │       ├── repository/          // File-based JSON/CSV repos
+│   │       ├── service/             // Business logic
+│   │       ├── ui/                  // CLI UI logic
+│   │       ├── config/              // App settings
+│   │       └── App.java             // Точка входу
+│   └── resources/                   // Конфігурації, шаблони
+├── test/
+│   └── java/
+│       └── taskmanager/             // Unit тести
+✅ 2. 🧱 Створення моделей
+🎯 Мета: Створити класи Task, TaskStatus
+
+🔹 Дії:
+Клас Task: поля id, name, deadline, status
+
+Enum TaskStatus (TODO, IN_PROGRESS, DONE)
+
+Додати toString(), equals(), hashCode()
+
+📚 Теми Java:
+Класи й об’єкти
+
+Enum
+
+Дати (LocalDate, DateTimeFormatter)
+
+Override методів
+
+✅ 3. ⚙️ Базовий TaskService
+🎯 Мета: Базова логіка керування задачами
+
+🔹 Дії:
+Створити інтерфейс TaskService з методами:
+
+addTask, editTask, deleteTask, getAllTasks, findByStatus
+
+Створити клас-реалізацію TaskServiceImpl
+
+Зберігати задачі в List<Task>
+
+📚 Теми Java:
+Інтерфейси
+
+Колекції (List, ArrayList)
+
+Основи ООП: інкапсуляція
+
+✅ 4. 💾 Репозиторій та збереження
+🎯 Мета: Серіалізація/десеріалізація задач
+
+🔹 Дії:
+Створити інтерфейс TaskRepository
+
+Реалізації:
+
+JsonTaskRepository (через Jackson)
+
+CsvTaskRepository (через OpenCSV)
+
+Методи: saveTasks(List<Task>), loadTasks(): List<Task>
+
+📚 Теми Java:
+I/O (читання/запис у файл)
+
+Робота з бібліотеками (Jackson, OpenCSV)
+
+Дженерики
+
+✅ 5. 🧵 Багатопоточність: автозбереження
+🎯 Мета: Автоматичне збереження в окремому потоці
+
+🔹 Дії:
+Створити AutoSaveService
+
+Використати ScheduledExecutorService
+
+Періодично викликати TaskRepository.saveTasks()
+
+📚 Теми Java:
+Multithreading
+
+ExecutorService, Runnable
+
+Синхронізація доступу до колекцій (опціонально)
+
+✅ 6. 🔄 Strategy Pattern для репозиторіїв
+🎯 Мета: Можливість вибору збереження JSON/CSV
+
+🔹 Дії:
+Створити RepositoryStrategyFactory:
+
+Повертає TaskRepository за типом
+
+Вибір типу збереження через параметри
+
+📚 Теми Java:
+Патерни проєктування (Strategy, Factory)
+
+Інтерфейси
+
+Принципи SOLID
+
+✅ 7. 🖥️ Консольна UI-система
+🎯 Мета: Інтерфейс для користувача
+
+🔹 Дії:
+Створити ConsoleUI
+
+Меню: додати, редагувати, видалити, показати, фільтрувати
+
+Обробка введення користувача (Scanner)
+
+Валідація даних
+
+📚 Теми Java:
+Робота з консоллю
+
+Обробка рядків
+
+Валідація даних
+
+✅ 8. 🚨 Обробка винятків
+🎯 Мета: Стабільна робота програми
+
+🔹 Дії:
+Створити власні винятки: TaskNotFoundException, InvalidInputException
+
+Обгорнути ризиковані місця у try-catch
+
+Повідомлення користувачеві про помилки
+
+📚 Теми Java:
+Обробка винятків (try-catch-finally)
+
+Власні Exception-и
+
+✅ 9. 🧪 Юніт-тести
+🎯 Мета: Перевірка логіки
+
+🔹 Дії:
+Написати тести для TaskServiceImpl, JsonTaskRepository
+
+Використати JUnit5, Mockito
+
+📚 Теми Java:
+Юніт-тестування
+
+Моки, перевірка викликів
+
+TDD підхід (опціонально)
+
+✅ 10. 🪵 Логування
+🎯 Мета: Вивід логів роботи
+
+🔹 Дії:
+Додати slf4j + logback або java.util.logging
+
+Логувати: створення задач, збереження, помилки
+
+📚 Теми Java:
+Логування
+
+Конфігурація логгерів
+
+✅ 11. 🧼 Фінальна зачистка
+🎯 Мета: Завершити проєкт
+
+🔹 Дії:
+JavaDoc коментарі
+
+Видалення тимчасового коду
+
+README з інструкціями
+
+📚 Теми Java:
+Документація
+
+Завершення проєкту
